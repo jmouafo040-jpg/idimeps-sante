@@ -17,10 +17,10 @@ export TRANSFORMERS_OFFLINE=1
 # Secrets de démonstration : générés au démarrage si non fournis.
 export IDM_DB_NAME="${IDM_DB_NAME:-idimeps_sante}"
 export IDM_DB_USER="${IDM_DB_USER:-idimeps_user}"
-export IDM_DB_PASS="${IDM_DB_PASS:-$(python3 -c 'import secrets;print(secrets.token_urlsafe(18))')}"
+export IDM_DB_PASS="${IDM_DB_PASS:-$(python3 -c 'import secrets;print(secrets.token_hex(16))')}"
 export IDM_DB_KEY="${IDM_DB_KEY:-$(python3 -c 'import secrets;print(secrets.token_urlsafe(24))')}"
 export IDM_DB_HOST="127.0.0.1"
-export IDM_DB_URL="${IDM_DB_URL:-http://127.0.0.1/idimeps-sante/api/state.php}"
+export IDM_DB_URL="${IDM_DB_URL:-http://127.0.0.1/api/state.php}"
 export IDM_DB_USE_MYSQL="${IDM_DB_USE_MYSQL:-1}"
 
 echo "[IDM-DEPLOY] Initialisation MariaDB..."
