@@ -82,9 +82,6 @@
       fr: {
         brand: 'IDIMEPS-Santé',
         tagline: 'Épargne solidaire et soins financés en confiance',
-        landing: { pageTitle: 'IDIMEPS-Santé — Épargne solidaire et soins financés en confiance' },
-        login: { pageTitle: 'Connexion — IDIMEPS-Santé' },
-        register: { pageTitle: 'Inscription — IDIMEPS-Santé' },
         org: {
           name: 'ABIHO',
           fullName: 'Action pour le Bien-être de l’Homme',
@@ -306,6 +303,7 @@
           }
         },
         landing: {
+          pageTitle: 'IDIMEPS-Santé — Épargne solidaire et soins financés en confiance',
           skip: 'Aller au contenu',
           mainNav: 'Navigation principale',
           solution: 'La solution',
@@ -340,6 +338,7 @@
           dataProtected: 'Données protégées · Accès par rôle · Journal d’audit'
         },
         login: {
+          pageTitle: 'Connexion — IDIMEPS-Santé',
           title: 'Content de vous revoir',
           subtitle: 'Connectez-vous à votre espace pour suivre votre épargne santé et vos prises en charge.',
           backHome: 'Retour à l’accueil',
@@ -366,6 +365,7 @@
           asideText: 'De la cotisation au paiement direct de l’hôpital, chaque étape est enregistrée, contrôlée et partagée avec les bonnes personnes.'
         },
         register: {
+          pageTitle: 'Inscription — IDIMEPS-Santé',
           title: 'Rejoindre la mutuelle',
           subtitle: 'Créez votre compte santé en deux étapes. Votre dossier sera vérifié par la mutuelle avant activation.',
           backToLogin: 'J’ai déjà un compte',
@@ -534,9 +534,6 @@
       en: {
         brand: 'IDIMEPS-Santé',
         tagline: 'Shared savings and care funded with confidence',
-        landing: { pageTitle: 'IDIMEPS-Santé — Shared savings and care funded with confidence' },
-        login: { pageTitle: 'Sign in — IDIMEPS-Santé' },
-        register: { pageTitle: 'Join the mutual — IDIMEPS-Santé' },
         org: {
           name: 'ABIHO',
           fullName: 'Action for the Well-being of Humanity',
@@ -758,6 +755,7 @@
           }
         },
         landing: {
+          pageTitle: 'IDIMEPS-Santé — Shared savings and care funded with confidence',
           skip: 'Skip to content',
           mainNav: 'Main navigation',
           solution: 'The solution',
@@ -792,6 +790,7 @@
           dataProtected: 'Protected data · Role-based access · Audit log'
         },
         login: {
+          pageTitle: 'Sign in — IDIMEPS-Santé',
           title: 'Good to see you again',
           subtitle: 'Log in to your space to track your health savings and care requests.',
           backHome: 'Back to home',
@@ -818,6 +817,7 @@
           asideText: 'From contribution to direct hospital payment, every step is recorded, checked and shared with the right people.'
         },
         register: {
+          pageTitle: 'Join the health fund — IDIMEPS-Santé',
           title: 'Join the health fund',
           subtitle: 'Create your health account in two steps. Your file will be verified by the health fund before activation.',
           backToLogin: 'I already have an account',
