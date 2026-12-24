@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Créer un compte membre ou contributeur diaspora sur la plateforme IDIMEPS-Santé.">
+  <title data-i18n="register.pageTitle">Inscription — IDIMEPS-Santé</title>
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/auth.css">
+</head>
+<body class="auth-page">
+  <div class="auth-shell">
+    <main class="auth-main">
+      <div class="auth-top">
+        <a class="logo" href="index.html"><span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7.5-4.7-9.3-9.3C1.2 7.6 3.7 4 7.4 4c2 0 3.6 1 4.6 2.5C13 5 14.6 4 16.6 4c3.7 0 6.2 3.6 4.7 7.7C19.5 16.3 12 21 12 21Z"/><path d="M12 9v6M9 12h6"/></svg></span><span class="logo-text"><strong>IDIMEPS<span style="color:var(--brand-700)">-Santé</span></strong><small>PROJET ABIHO</small></span></a>
+        <a class="back-home" href="login.html">← J’ai déjà un compte</a>
+      </div>
+
+      <div class="auth-form-wrap" style="width:min(100%,520px)">
+        <h1>Rejoindre la mutuelle</h1>
+        <p class="auth-subtitle">Créez votre compte santé en deux étapes. Votre dossier sera vérifié par la mutuelle avant activation.</p>
+
+        <div class="wizard-steps">
+          <div class="ws active" id="ws1"><b>1</b> Mon profil</div><div class="ws-line"></div><div class="ws" id="ws2"><b>2</b> Bénéficiaires</div>
+        </div>
+
+        <div class="auth-error" id="regError"><span>!</span><span id="regErrorText"></span></div>
+
+        <form id="registerForm" novalidate>
+          <section id="step1">
+            <div class="type-cards" role="radiogroup" aria-label="Type de compte">
+              <button type="button" class="type-card active" data-type="member" role="radio" aria-checked="true"><span class="tc-ic">♙</span><strong>Membre local</strong><small>Je cotise pour moi, ma famille ou mon groupe au pays.</small><span class="tc-check">✓</span></button>
+              <button type="button" class="type-card" data-type="diaspora" role="radio" aria-checked="false"><span class="tc-ic">✈</span><strong>Contributeur diaspora</strong><small>Je vis à l’étranger et je soutiens des proches au pays.</small><span class="tc-check">✓</span></button>
+            </div>
+            <div class="form-grid">
+              <div class="field"><label for="fullname">Nom complet <span class="req">*</span></label><input class="input" id="fullname" placeholder="Ex. Marie Ngando" required></div>
+              <div class="field"><label for="phone">Téléphone <span class="req">*</span></label><input class="input" id="phone" placeholder="+237 6XX XX XX XX" required></div>
+              <div class="field"><label for="email">Adresse e-mail <span class="req">*</span></label><input class="input" type="email" id="email" placeholder="vous@exemple.cm" required></div>
+              <div class="field"><label for="locality">Localité <span class="req">*</span></label><input class="input" id="locality" placeholder="Yaoundé, Douala, Paris…" required></div>
+              <div class="field"><label for="country">Pays de résidence</label><input class="input" id="country" value="Cameroun" required></div>
+              <div class="field"><label for="plan">Formule de cotisation</label><select class="select" id="plan"><option>Individuel</option><option selected>Famille</option><option>Groupe</option><option>Diaspora</option></select></div>
+              <div class="field"><label for="password">Mot de passe <span class="req">*</span></label><div class="password-wrap"><input class="input" type="password" id="password" placeholder="8 caractères minimum" required><button class="password-toggle" type="button" id="passwordToggle" aria-label="Afficher le mot de passe">◉</button></div><div class="strength" id="strength"><i></i><i></i><i></i><i></i></div></div>
+              <div class="field"><label for="password2">Confirmer le mot de passe <span class="req">*</span></label><input class="input" type="password" id="password2" placeholder="Répétez le mot de passe" required></div>
+            </div>
+            <div class="step-actions"><button class="btn btn-primary btn-lg" type="button" id="nextStep">Continuer <span aria-hidden="true">→</span></button></div>
+          </section>
+
+          <section id="step2" class="hidden">
+            <div class="notice notice-info"><span class="notice-icon">i</span><div>Ajoutez au moins un bénéficiaire. Pour un compte diaspora, indiquez vos proches au pays qui pourront recevoir des fonds et être pris en charge.</div></div>
+            <div style="margin-top:20px">
+              <label class="form-label">Bénéficiaires</label>
+              <div id="beneficiaries"></div>
+              <button class="btn btn-ghost btn-sm mt-1" type="button" id="addBeneficiary">+ Ajouter un bénéficiaire</button>
+            </div>
+            <div class="divider"></div>
+            <label class="checkline"><input type="checkbox" id="terms" checked><span>J’accepte les règles de fonctionnement de la mutuelle et je certifie l’exactitude des informations fournies. Les données médicales et financières seront protégées et accessibles uniquement aux personnes autorisées.</span></label>
+            <div class="step-actions"><button class="btn btn-ghost btn-lg" type="button" id="prevStep">← Retour</button><button class="btn btn-primary btn-lg" type="submit" id="finishBtn">Créer mon compte</button></div>
+          </section>
+        </form>
+        <p class="auth-bottom">Données de démonstration · Aucune information n’est transmise à un serveur.</p>
+      </div>
+    </main>
+
+    <aside class="auth-aside" aria-hidden="true">
+      <div class="aside-badge"><i></i> INSCRIPTION EN 2 ÉTAPES</div>
+      <div class="aside-content">
+        <h2>Une identité vérifiée, un compte santé fiable.</h2>
+        <p>Chaque membre reçoit un numéro d’immatriculation unique après validation de son dossier par l’équipe de la mutuelle.</p>
+        <div class="aside-points">
+          <div><span class="ap-ic">#</span><div><strong>Numéro MCS unique</strong><small>Utilisable chez tous les prestataires partenaires.</small></div></div>
+          <div><span class="ap-ic">♧</span><div><strong>Bénéficiaires protégés</strong><small>Vous décidez qui peut être couvert par votre épargne.</small></div></div>
+          <div><span class="ap-ic">✉</span><div><strong>Notifications claires</strong><small>SMS, e-mail ou application à chaque mouvement.</small></div></div>
+        </div>
+      </div>
+      <div class="aside-card">
+        <div class="aside-quote">Épargner ensemble, se soigner dignement, rendre des comptes à la communauté.</div>
+        <div class="aside-person"><div class="avatar">ABI</div><div><strong>ONG ABIHO</strong><small>Action pour le Bien-être de l’Homme</small></div></div>
+      </div>
+    </aside>
+  </div>
+
+  <script src="assets/js/data.js?v=4"></script>
+  <script src="assets/js/core.js?v=4"></script>
+  <script src="assets/js/i18n.dictionaries.js?v=14"></script>
+  <script src="assets/js/i18n.js?v=3"></script>
+  <script src="assets/js/auth.js?v=4"></script>
+</body>
+</html>

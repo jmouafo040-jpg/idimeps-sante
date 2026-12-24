@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Connexion à l’espace membre, diaspora, administration ou prestataire de IDIMEPS-Santé.">
+  <title data-i18n="login.pageTitle">Connexion — IDIMEPS-Santé</title>
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/auth.css">
+</head>
+<body class="auth-page">
+  <div class="auth-shell">
+    <main class="auth-main">
+      <div class="auth-top">
+        <a class="logo" href="index.html"><span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7.5-4.7-9.3-9.3C1.2 7.6 3.7 4 7.4 4c2 0 3.6 1 4.6 2.5C13 5 14.6 4 16.6 4c3.7 0 6.2 3.6 4.7 7.7C19.5 16.3 12 21 12 21Z"/><path d="M12 9v6M9 12h6"/></svg></span><span class="logo-text"><strong>IDIMEPS<span style="color:var(--brand-700)">-Santé</span></strong><small>PROJET ABIHO</small></span></a>
+        <a class="back-home" href="index.html">← Retour à l’accueil</a>
+      </div>
+
+      <div class="auth-form-wrap">
+        <h1>Content de vous revoir</h1>
+        <p class="auth-subtitle">Connectez-vous à votre espace pour suivre votre épargne santé et vos prises en charge.</p>
+
+        <div class="role-tabs" role="tablist" aria-label="Type de compte">
+          <button class="role-tab active" type="button" data-role="member" role="tab" aria-selected="true"><span class="rt-ic">♙</span><span>Membre</span></button>
+          <button class="role-tab" type="button" data-role="diaspora" role="tab" aria-selected="false"><span class="rt-ic">✈</span><span>Diaspora</span></button>
+          <button class="role-tab" type="button" data-role="admin" role="tab" aria-selected="false" style="display:none"><span class="rt-ic">⌘</span><span>Administration</span></button>
+          <button class="role-tab" type="button" data-role="provider" role="tab" aria-selected="false"><span class="rt-ic">✚</span><span>Prestataire</span></button>
+        </div>
+
+        <div class="auth-error" id="authError"><span>!</span><span id="authErrorText"></span></div>
+
+        <form id="loginForm" novalidate>
+          <div class="field">
+            <label for="email">Adresse e-mail <span class="req">*</span></label>
+            <input class="input" type="email" id="email" name="email" placeholder="vous@exemple.cm" autocomplete="username" required>
+            <div class="form-error" id="emailError">Veuillez saisir une adresse e-mail valide.</div>
+          </div>
+          <div class="field">
+            <label for="password">Mot de passe <span class="req">*</span></label>
+            <div class="password-wrap">
+              <input class="input" type="password" id="password" name="password" placeholder="Votre mot de passe" autocomplete="current-password" required>
+              <button class="password-toggle" type="button" id="passwordToggle" aria-label="Afficher le mot de passe">◉</button>
+            </div>
+            <div class="form-error" id="passwordError">Veuillez saisir votre mot de passe.</div>
+          </div>
+          <div class="form-row">
+            <label><input type="checkbox" id="remember" checked> Se souvenir de moi</label>
+            <button class="link-btn" type="button" id="forgotBtn">Mot de passe oublié ?</button>
+          </div>
+          <button class="btn btn-primary btn-lg btn-block" type="submit" id="submitBtn">Se connecter <span aria-hidden="true">→</span></button>
+        </form>
+
+        <div class="demo-hint">
+          <strong>Comptes de démonstration</strong>
+          <div id="demoHint">Membre : <code>marie@abiho.cm</code> / <code>demo1234</code></div>
+        </div>
+
+        <p style="text-align:center;margin-top:22px;font-size:13.5px;color:var(--muted)">Pas encore de compte ? <a href="register.html" style="font-weight:750">Rejoindre la mutuelle</a></p>
+        <p class="auth-bottom">Authentification de démonstration · Données conservées localement dans votre navigateur.</p>
+      </div>
+    </main>
+
+    <aside class="auth-aside" aria-hidden="true">
+      <div class="aside-badge"><i></i> PLATEFORME DIGITALE DE SANTÉ COMMUNAUTAIRE</div>
+      <div class="aside-content">
+        <h2>Votre épargne santé, vos soins, votre tranquillité.</h2>
+        <p>De la cotisation au paiement direct de l’hôpital, chaque étape est enregistrée, contrôlée et partagée avec les bonnes personnes.</p>
+        <div class="aside-points">
+          <div><span class="ap-ic">⌁</span><div><strong>Solde en temps réel</strong><small>Cotisations, reçus et bénéficiaires couverts.</small></div></div>
+          <div><span class="ap-ic">✚</span><div><strong>Prise en charge sans cash</strong><small>Paiement direct à l’établissement partenaire.</small></div></div>
+          <div><span class="ap-ic">◎</span><div><strong>Journal d’audit complet</strong><small>Chaque décision est horodatée et tracée.</small></div></div>
+        </div>
+      </div>
+      <div class="aside-card">
+        <div class="aside-quote">Grâce à la plateforme, je vois exactement comment les envois de mon frère financent les soins de ma fille.</div>
+        <div class="aside-person"><div class="avatar">MN</div><div><strong>Marie Ngando</strong><small>Membre · Yaoundé</small></div></div>
+      </div>
+    </aside>
+  </div>
+
+  <script src="assets/js/data.js?v=4"></script>
+  <script src="assets/js/core.js?v=4"></script>
+  <script src="assets/js/i18n.dictionaries.js?v=14"></script>
+  <script src="assets/js/i18n.js?v=3"></script>
+  <script src="assets/js/auth.js?v=4"></script>
+</body>
+</html>

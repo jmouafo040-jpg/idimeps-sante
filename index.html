@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="IDIMEPS-Santé — Plateforme digitale de collecte de fonds et de paiement des soins des Mutuelles Communautaires de Santé. Un projet ABIHO.">
+  <meta name="theme-color" content="#0f766e">
+  <title data-i18n="landing.pageTitle">IDIMEPS-Santé — Épargne solidaire et soins financés en confiance</title>
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/public.css">
+</head>
+<body class="public-page">
+  <a class="skip-link" href="#main">Aller au contenu</a>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="logo" href="index.html" aria-label="IDIMEPS-Santé, accueil">
+        <span class="logo-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7.5-4.7-9.3-9.3C1.2 7.6 3.7 4 7.4 4c2 0 3.6 1 4.6 2.5C13 5 14.6 4 16.6 4c3.7 0 6.2 3.6 4.7 7.7C19.5 16.3 12 21 12 21Z"/><path d="M12 9v6M9 12h6"/></svg>
+        </span>
+        <span class="logo-text"><strong>IDIMEPS<span style="color:var(--brand-700)">-Santé</span></strong><small>PROJET ABIHO · MUTUELLES COMMUNAUTAIRES</small></span>
+      </a>
+      <nav class="main-nav" aria-label="Navigation principale">
+        <a href="#solution">La solution</a>
+        <a href="#parcours">Fonctionnement</a>
+        <a href="#diaspora">Diaspora</a>
+        <a href="#gouvernance">Confiance</a>
+        <a href="#impact">Impact</a>
+      </nav>
+      <div class="header-actions">
+        <select class="select lang-select" id="langSelect" data-i18n-title="common.language" aria-label="Langue" title="Langue" style="width:auto;min-width:92px;padding:6px 8px"><option value="fr">Français</option></select>
+        <a class="btn btn-ghost btn-sm" href="login.html">Se connecter</a>
+        <a class="btn btn-primary btn-sm" href="register.html">Rejoindre la mutuelle <span aria-hidden="true">→</span></a>
+        <button class="icon-btn menu-toggle" id="menuToggle" aria-label="Ouvrir le menu">☰</button>
+      </div>
+    </div>
+    <nav class="main-nav container hidden" id="mobileNav" aria-label="Navigation mobile" style="padding:8px 0 16px;flex-wrap:wrap">
+      <a href="#solution">La solution</a><a href="#parcours">Fonctionnement</a><a href="#diaspora">Diaspora</a><a href="#gouvernance">Confiance</a><a href="#impact">Impact</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container">
+        <div>
+          <div class="hero-badge"><span class="pulse"></span> Projet IDIMEPS-Santé · Action pour le Bien-être de l’Homme</div>
+          <h1>La santé de votre famille, <em>financée en confiance.</em></h1>
+          <p class="hero-lead">Épargnez progressivement, recevez le soutien de la diaspora et faites payer vos soins directement à l’hôpital. Une plateforme transparente pour les mutuelles communautaires de santé.</p>
+          <div class="hero-actions">
+            <a class="btn btn-light btn-lg" href="register.html">Créer mon compte santé <span aria-hidden="true">→</span></a>
+            <a class="btn btn-outline-light btn-lg" href="#parcours">Découvrir le fonctionnement</a>
+          </div>
+          <div class="hero-trust">
+            <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></svg> Fonds <b>traçables</b></div>
+            <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Paiements <b>sécurisés</b></div>
+            <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/></svg> <b>Diaspora</b> connectée</div>
+          </div>
+        </div>
+
+        <div class="hero-visual" aria-hidden="true">
+          <div class="mock-window">
+            <div class="mock-top"><i></i><i></i><i></i><span>espace-membre.idimeps.cm</span></div>
+            <div class="mock-content">
+              <div class="mock-head">
+                <div><small>Bonjour</small><strong>Marie Ngando</strong></div>
+                <div class="avatar">MN</div>
+              </div>
+              <div class="mock-balance">
+                <small>Solde de l’épargne santé · MCS-2024-0187</small>
+                <strong>287 500 FCFA</strong>
+                <div class="row"><span>3 bénéficiaires couverts</span><span>Plan Famille ✓</span></div>
+              </div>
+              <div class="mock-mini-grid">
+                <div class="mock-mini"><small>Cotisé ce mois</small><b>35 000</b></div>
+                <div class="mock-mini"><small>Soins financés</small><b>4</b></div>
+                <div class="mock-mini"><small>Dernier paiement</small><b>34 200</b></div>
+              </div>
+              <div style="font-size:11px;font-weight:700;margin-bottom:4px">Évolution des cotisations</div>
+              <div class="mock-bars"><span style="height:38%"></span><span style="height:55%"></span><span style="height:46%"></span><span style="height:72%"></span><span style="height:60%"></span><span style="height:88%"></span><span style="height:76%"></span></div>
+              <div style="margin-top:14px">
+                <div class="mock-item"><div class="ic">↗</div><div><strong>Cotisation mensuelle</strong><small>Aujourd’hui · Mobile Money</small></div><b>+35 000</b></div>
+                <div class="mock-item"><div class="ic">✚</div><div><strong>Hôpital Central de Yaoundé</strong><small>Prise en charge · Chantal Ngando</small></div><b style="color:var(--blue-700)">−34 200</b></div>
+              </div>
+            </div>
+          </div>
+          <div class="float-card float-1"><div class="fc-ic">✓</div><div><strong>Transfert reçu</strong><small>Paul · 65 600 FCFA</small></div></div>
+          <div class="float-card float-2"><div class="fc-ic">✚</div><div><strong>Paiement direct</strong><small>Hôpital partenaire</small></div></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="stats-band">
+      <div class="container">
+        <div class="stats-grid">
+          <div><strong class="accent">12 480</strong><span>Membres immatriculés</span></div>
+          <div><strong>3,2 Md</strong><span>FCFA collectés et suivis</span></div>
+          <div><strong class="accent">98,6 %</strong><span>Paiements directs prestataires</span></div>
+          <div><strong>24</strong><span>Établissements partenaires</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SOLUTION -->
+    <section class="section" id="solution">
+      <div class="container">
+        <div class="text-center mx-auto" style="max-width:720px">
+          <span class="eyebrow">Une plateforme, quatre espaces</span>
+          <h2 class="section-title">Tous les acteurs, réunis autour d’un même compte santé</h2>
+          <p class="section-sub mx-auto">Chaque participant dispose d’un espace adapté à son rôle, avec des informations claires et des droits d’accès strictement contrôlés.</p>
+        </div>
+        <div class="feature-grid">
+          <article class="feature-card">
+            <div class="feature-icon fi-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+            <h3>Espace membre</h3>
+            <p>Cotisez par mobile money ou carte, suivez votre solde, vos bénéficiaires et les soins financés en temps réel.</p>
+            <span class="feature-link">Épargne santé →</span>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon fi-2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
+            <h3>Espace diaspora</h3>
+            <p>Envoyez des fonds à vos proches au pays, avec frais, conversion et affectation affichés avant confirmation.</p>
+            <span class="feature-link">Soutenir ma famille →</span>
+          </article>
+          <!-- L’espace Administration est volontairement masqué sur les pages publiques. -->
+          <article class="feature-card">
+            <div class="feature-icon fi-4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-5h6v5"/><path d="M9 10h.01M15 10h.01"/></svg></div>
+            <h3>Espace prestataires</h3>
+            <p>Hôpitaux, cliniques, pharmacies et laboratoires vérifient le patient, soumettent les factures et suivent les paiements.</p>
+            <span class="feature-link">Devenir partenaire →</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PARCOURS -->
+    <section class="section steps-band" id="parcours">
+      <div class="container">
+        <div class="text-center mx-auto" style="max-width:700px">
+          <span class="eyebrow">Parcours du patient</span>
+          <h2 class="section-title">De la cotisation au paiement de l’hôpital</h2>
+          <p class="section-sub mx-auto">Un workflow simple, contrôlé à chaque étape, qui protège les fonds et garantit qu’ils servent réellement aux soins.</p>
+        </div>
+        <div class="steps-grid">
+          <div class="step"><div class="step-num">1</div><h3>Inscription vérifiée</h3><p>Identité, téléphone, localité et bénéficiaires enregistrés. Un numéro d’immatriculation MCS unique est délivré.</p></div>
+          <div class="step"><div class="step-num">2</div><h3>Épargne alimentée</h3><p>Versements libres ou programmés, cotisations familiales, dons solidaires et transferts de la diaspora.</p></div>
+          <div class="step"><div class="step-num">3</div><h3>Demande de soins</h3><p>Le prestataire vérifie le statut du patient et dépose la demande avec le diagnostic et la facture estimative.</p></div>
+          <div class="step"><div class="step-num">4</div><h3>Paiement direct</h3><p>Après validation et facture finale, la mutuelle paie l’établissement. Le membre et la diaspora sont notifiés.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DIASPORA -->
+    <section class="section diaspora" id="diaspora">
+      <div class="container">
+        <div>
+          <span class="eyebrow">Participation de la diaspora</span>
+          <h2>Votre soutien arrive exactement là où il est attendu.</h2>
+          <p>Depuis Paris, Genève ou Lyon, alimentez l’épargne santé de vos proches ou financez un fonds solidaire. La plateforme affiche chaque étape du transfert et vous informe lorsque vos fonds financent un soin.</p>
+          <div class="diaspora-list">
+            <div><span class="di">✓</span><div><strong>Montant, frais et conversion en toute transparence</strong><small>Vous voyez ce que vous payez et ce que la mutuelle reçoit.</small></div></div>
+            <div><span class="di">✓</span><div><strong>Alertes lorsque vos proches utilisent les fonds</strong><small>Notification détaillée à chaque prise en charge.</small></div></div>
+            <div><span class="di">✓</span><div><strong>Rapports d’impact périodiques</strong><small>Patients accompagnés, soins financés, établissements payés.</small></div></div>
+          </div>
+        </div>
+        <div class="transfer-card">
+          <h3>Simulation de transfert solidaire</h3>
+          <p>Exemple : 100 EUR envoyés à Marie Ngando</p>
+          <div class="transfer-flow"><div>Vous payez<br><b>100 EUR</b></div><span>→</span><div>Frais 2 %<br><b>2 EUR</b></div><span>→</span><div>Mutuelle reçoit<br><b>64 336 FCFA</b></div></div>
+          <div class="transfer-row"><span>Montant envoyé</span><strong>100,00 EUR</strong></div>
+          <div class="transfer-row"><span>Frais de transfert (2 %)</span><strong>2,00 EUR</strong></div>
+          <div class="transfer-row"><span>Taux de conversion</span><strong>1 EUR = 656 FCFA</strong></div>
+          <div class="transfer-row"><span>Bénéficiaire</span><strong>Marie Ngando · MCS-2024-0187</strong></div>
+          <div class="transfer-row total"><span>Crédité sur l’épargne santé</span><strong>64 336 FCFA</strong></div>
+          <a class="btn btn-primary btn-block mt-3" href="register.html">Créer un compte contributeur</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- GOUVERNANCE -->
+    <section class="section" id="gouvernance">
+      <div class="container">
+        <div class="text-center mx-auto" style="max-width:720px">
+          <span class="eyebrow">Principes de gouvernance</span>
+          <h2 class="section-title">La confiance est construite dans chaque règle</h2>
+          <p class="section-sub mx-auto">La conception même de la plateforme limite les risques de fraude et rend chaque mouvement de fonds vérifiable.</p>
+        </div>
+        <div class="gov-grid">
+          <div class="gov-item"><div class="gov-ic">#</div><div><h4>Traçabilité complète</h4><p>Chaque cotisation et chaque paiement possède une référence unique et un historique horodaté.</p></div></div>
+          <div class="gov-item"><div class="gov-ic">⇄</div><div><h4>Séparation des rôles</h4><p>Le médecin qui valide le soin n’est pas la personne qui déclenche le paiement à l’établissement.</p></div></div>
+          <div class="gov-item"><div class="gov-ic">✚</div><div><h4>Paiement direct prestataire</h4><p>Les fonds sont versés à l’hôpital, la clinique, la pharmacie ou le laboratoire — jamais en espèces au patient.</p></div></div>
+          <div class="gov-item"><div class="gov-ic">◎</div><div><h4>Plafonds et règles claires</h4><p>Couverture, délai de carence et exclusions sont définis et appliqués automatiquement lors de l’analyse.</p></div></div>
+          <div class="gov-item"><div class="gov-ic">⌕</div><div><h4>Audit régulier</h4><p>Direction et auditeurs peuvent contrôler transactions, factures, autorisations et décisions.</p></div></div>
+          <div class="gov-item"><div class="gov-ic">⌁</div><div><h4>Protection des données</h4><p>Données médicales et financières protégées par des droits d’accès stricts selon le rôle de chacun.</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- IMPACT / SCENARIO -->
+    <section class="section scenario" id="impact" style="background:#f8fbfc;border-top:1px solid var(--line-2)">
+      <div class="container">
+        <div>
+          <span class="eyebrow">Scénario réel</span>
+          <h2 class="section-title">Marie au Cameroun, Paul en France, un même compte santé.</h2>
+          <p class="section-sub">Paul alimente chaque mois l’épargne de sa sœur Marie. Lorsque la fille de Marie tombe malade, l’hôpital crée la demande, le médecin référent valide, la caisse paie directement l’établissement. Paul reçoit la preuve que son argent a financé les soins de sa nièce.</p>
+          <div class="scenario-points">
+            <div><b>1</b><small>Compte alimenté</small></div>
+            <div><b>2</b><small>Soins autorisés</small></div>
+            <div><b>3</b><small>Preuve d’impact</small></div>
+          </div>
+        </div>
+        <div class="quote-card">
+          <div class="quote-mark">“</div>
+          <blockquote>Je ne manipule plus d’espèces à l’hôpital. Je reçois une notification avec le montant payé, le nom de l’établissement et le solde restant. Je sais exactement où va l’argent de mon frère.</blockquote>
+          <div class="who"><div class="avatar avatar-lg" style="background:var(--brand-700)">MN</div><div><strong>Marie Ngando</strong><small>Membre de la mutuelle · Yaoundé, Cameroun</small></div></div>
+          <div class="divider"></div>
+          <div style="display:flex;gap:10px;align-items:center;font-size:13px;color:var(--muted)"><span style="color:var(--brand-700);font-size:20px">↗</span> <span>Rapport d’impact généré automatiquement pour <strong style="color:var(--ink-2)">Paul</strong> après chaque paiement.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-band">
+      <div class="container">
+        <div><h2>Rejoignez une santé communautaire transparente.</h2><p>Inscription en quelques minutes. Validation par votre mutuelle. Cotisation dès le premier jour.</p></div>
+        <div class="cta-actions"><a class="btn btn-light btn-lg" href="register.html">Créer mon compte</a><a class="btn btn-outline-light btn-lg" href="login.html" style="border-color:rgba(255,255,255,.4);color:#fff">Accéder à mon espace</a></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div style="display:flex;align-items:center;gap:13px">
+            <img class="abiho-emblem" src="assets/img/abiho-logo.jpeg" alt="Logo ABIHO">
+            <a class="logo" href="index.html" style="color:#fff"><span class="logo-text"><strong>ABIHO · IDIMEPS-Santé</strong><small>Action pour le Bien-être de l’Homme</small></span></a>
+          </div>
+          <p class="about">ONG de santé et de développement communautaire. Plateforme d’épargne solidaire, de participation de la diaspora et de paiement des soins hospitaliers.</p>
+        </div>
+        <div class="footer-col"><h4>Plateforme</h4><a href="#solution">Les quatre espaces</a><a href="#parcours">Parcours de soins</a><a href="#diaspora">Diaspora</a><a href="#gouvernance">Gouvernance</a></div>
+        <div class="footer-col"><h4>Espaces</h4><a href="login.html">Membre</a><a href="login.html">Diaspora</a><a href="login.html">Prestataires</a></div>
+        <div class="footer-col"><h4>Contact</h4><a href="mailto:contact@abiho.org">contact@abiho.org</a><a href="tel:+237222000000">+237 222 00 00 00</a><a href="register.html">Devenir partenaire</a></div>
+      </div>
+      <div class="footer-bottom"><span>© <span id="year"></span> ABIHO — Projet IDIMEPS-Santé. Tous droits réservés.</span><span class="secure">⌁ Données protégées · Accès par rôle · Journal d’audit</span></div>
+    </div>
+  </footer>
+
+  <script src="assets/js/data.js?v=4"></script>
+  <script src="assets/js/core.js?v=4"></script>
+  <script src="assets/js/i18n.dictionaries.js?v=14"></script>
+  <script src="assets/js/i18n.js?v=3"></script>
+  <script src="assets/js/public.js?v=4"></script>
+</body>
+</html>

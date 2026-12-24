@@ -1,0 +1,207 @@
+/* IDIMEPS-Santé — Styles des paiements, du mode Premium et de la facturation */
+
+/* ---------- Récapitulatif de paiement ---------- */
+.pay-summary {
+  background: linear-gradient(180deg, #f8fbfc, #fff);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 14px 18px;
+  margin-top: 14px;
+}
+.pay-summary.compact { margin-top: 0; }
+.ts-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 7px 0;
+  border-bottom: 1px dashed var(--line);
+  font-size: 13px;
+  color: var(--ink-2);
+}
+.ts-row:last-child { border-bottom: 0; }
+.ts-row strong { color: var(--ink); font-weight: 750; white-space: nowrap; }
+.ts-row.big {
+  margin-top: 6px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  border-bottom: 0;
+  font-size: 15px;
+  font-weight: 700;
+}
+.ts-row.big strong { color: var(--brand-700); font-size: 19px; }
+
+/* ---------- Sélecteur Payant / Premium ---------- */
+.pay-mode-box {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: #fff;
+  padding: 14px 16px;
+  margin-top: 16px;
+}
+.pay-mode-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+  font-size: 13px;
+}
+.pay-mode-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.pay-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 11px 12px;
+  cursor: pointer;
+  transition: border-color .18s, background .18s, box-shadow .18s;
+  background: #fff;
+}
+.pay-option:hover { border-color: var(--brand-500); }
+.pay-option:has(input:checked) { border-color: var(--brand-600); background: var(--brand-50); box-shadow: 0 0 0 3px rgba(20, 184, 166, .11); }
+.pay-option input { accent-color: var(--brand-700); width: 16px; height: 16px; flex: 0 0 auto; }
+.pay-option span { display: flex; flex-direction: column; line-height: 1.35; }
+.pay-option strong { font-size: 13px; }
+.pay-option small { font-size: 11px; color: var(--muted); }
+.pay-option.locked { opacity: .62; cursor: not-allowed; border-style: dashed; }
+.pay-option.locked:hover { border-color: var(--line); }
+
+/* ---------- Étapes de paiement dans la modale ---------- */
+.pay-actions { display: flex; justify-content: flex-end; margin-top: 14px; gap: 10px; }
+.pay-sim {
+  margin-top: 16px;
+  border: 1px solid var(--brand-100);
+  background: var(--brand-50);
+  border-radius: var(--radius);
+  padding: 20px;
+  text-align: center;
+}
+.pay-sim-ic {
+  width: 46px; height: 46px; border-radius: 50%;
+  background: var(--brand-700); color: #fff;
+  display: grid; place-items: center; font-size: 22px; font-weight: 800;
+  margin: 0 auto 12px;
+}
+.pay-sim h4 { font-size: 17px; margin-bottom: 6px; }
+.pay-sim p { font-size: 13px; color: var(--ink-2); margin-bottom: 0; }
+.pay-sim-actions { display: flex; justify-content: center; gap: 10px; margin-top: 16px; flex-wrap: wrap; }
+.pay-external {
+  margin-top: 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: #f8fbfc;
+  padding: 20px;
+  text-align: center;
+}
+.pay-external h4 { font-size: 17px; margin-bottom: 6px; }
+.pay-external p { color: var(--muted); font-size: 13px; margin-bottom: 14px; }
+.pay-external .btn { margin: 4px; }
+
+/* ---------- Bandeau Premium ---------- */
+.premium-banner {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  border: 1px solid #d9cffb;
+  background: linear-gradient(100deg, #f4f0ff, #fdfbff);
+  border-radius: var(--radius);
+  padding: 14px 18px;
+  margin-bottom: 18px;
+}
+.premium-banner.purple { background: linear-gradient(100deg, #eef2ff, #f7f9ff); border-color: #cdd7f7; }
+.pb-ic {
+  width: 40px; height: 40px; flex: 0 0 auto;
+  border-radius: 11px;
+  background: var(--purple); color: #fff;
+  display: grid; place-items: center; font-size: 20px;
+  box-shadow: 0 8px 18px rgba(109, 40, 217, .22);
+}
+.premium-banner > div:nth-child(2) { flex: 1; min-width: 0; }
+.premium-banner strong { display: block; font-size: 14px; }
+.premium-banner small { color: var(--muted); font-size: 12px; }
+
+/* ---------- Vue Premium ---------- */
+.premium-status {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: #fff;
+  padding: 20px 24px;
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 18px;
+}
+.premium-status.active { border-color: #c9b8f5; background: linear-gradient(110deg, #f7f3ff, #fff); }
+.ps-mark {
+  width: 54px; height: 54px; flex: 0 0 auto;
+  border-radius: 15px;
+  display: grid; place-items: center;
+  font-size: 26px;
+  background: var(--purple-bg); color: var(--purple);
+}
+.premium-status.active .ps-mark { background: var(--purple); color: #fff; }
+.premium-status > div:nth-child(2) { flex: 1; min-width: 0; }
+.premium-status small { color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: .1em; font-weight: 800; }
+.premium-status h3 { font-size: 20px; margin: 2px 0 4px; }
+.premium-status p { margin: 0; color: var(--ink-2); font-size: 13px; }
+
+.compare-box { padding: 4px 0; }
+.cmp-rate { font-size: 34px; font-weight: 800; color: var(--ink); letter-spacing: -.04em; line-height: 1.1; }
+.compare-box.premium .cmp-rate { color: var(--purple); }
+.compare-box p { font-size: 12px; color: var(--muted); margin: 4px 0 12px; }
+.cmp-row { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; border-bottom: 1px dashed var(--line); font-size: 13px; }
+.cmp-row strong { font-weight: 750; }
+.cmp-row .saving { color: var(--ok); }
+.cmp-foot { margin-top: 10px; font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; }
+
+.plan-section { margin-top: 24px; }
+.plan-section-head { margin-bottom: 12px; }
+.plan-section-head h3 { font-size: 17px; }
+.plan-section-head p { font-size: 13px; color: var(--muted); margin: 4px 0 0; }
+.plan-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+.plan-card {
+  position: relative;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: #fff;
+  padding: 22px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+}
+.plan-card.featured { border-color: var(--brand-500); box-shadow: 0 14px 34px rgba(15, 118, 110, .14); }
+.plan-badge {
+  position: absolute;
+  top: 14px; right: 14px;
+  background: var(--purple-bg); color: var(--purple);
+  font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: .08em;
+  padding: 4px 9px; border-radius: 999px;
+}
+.plan-card.featured .plan-badge { background: var(--brand-100); color: var(--brand-800); }
+.plan-card h4 { font-size: 15px; margin-bottom: 8px; padding-right: 70px; }
+.plan-price { font-size: 28px; font-weight: 800; color: var(--brand-700); letter-spacing: -.03em; }
+.plan-price small { font-size: 13px; font-weight: 600; color: var(--muted); letter-spacing: 0; }
+.plan-perks { list-style: none; padding: 0; margin: 16px 0 20px; flex: 1; }
+.plan-perks li { font-size: 13px; color: var(--ink-2); padding: 5px 0; }
+.plan-perks li::first-letter { color: var(--ok); }
+
+/* ---------- Administration : facturation ---------- */
+.env-line { display: flex; justify-content: space-between; gap: 14px; padding: 8px 0; border-bottom: 1px dashed var(--line); font-size: 13px; }
+.env-line:last-of-type { border-bottom: 0; }
+.env-line strong { font-weight: 750; }
+.provider-list { display: grid; gap: 9px; }
+.provider-chip { display: flex; align-items: center; justify-content: space-between; gap: 12px; border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 9px 12px; }
+.provider-chip.on { border-color: #bfe6dc; }
+.provider-chip.off { opacity: .6; }
+.provider-chip strong { display: block; font-size: 13px; }
+.provider-chip small { display: block; font-size: 11px; color: var(--muted); }
+
+@media (max-width: 680px) {
+  .pay-mode-options { grid-template-columns: 1fr; }
+  .premium-banner { align-items: flex-start; flex-wrap: wrap; }
+  .premium-status { flex-wrap: wrap; }
+  .premium-banner .btn { width: 100%; }
+}

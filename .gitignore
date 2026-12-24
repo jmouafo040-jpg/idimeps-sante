@@ -1,0 +1,25 @@
+﻿# Secrets / config locale
+.env
+.env.*
+!.env.example
+
+# Dépendances / caches
+node_modules/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Modèles IA locaux et roues Python (volumineux, ne pas publier)
+ai/models/
+ai/wheels/
+ai/.runtime/
+
+# Données runtime locales
+server/data/
+*.log
+
+# OS / éditeur
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

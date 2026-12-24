@@ -1,0 +1,23 @@
+# IDIMEPS-Santé — dépendances Python minimales pour le service d'avis IA local
+# Allégé exprès : les roues sont téléchargées manuellement via le proxy navigateur.
+# Aucun accès réseau n'est requis à l'exécution (HF_HUB_OFFLINE=1 par défaut).
+
+# CPU uniquement. Sur un environnement avec accès réseau, une roue CPU peut être obtenue via :
+#   python -m pip install --index-url https://download.pytorch.org/whl/cpu torch
+# Ici, déposez la roue CPU dans ai/models/downloads/ puis installez-la hors ligne.
+torch>=2.2,<3
+
+# Transformers + tokenisation + chargement safetensors.
+transformers>=4.38,<5
+tokenizers>=0.15
+safetensors>=0.4
+numpy>=1.24
+
+# Note : 'datasets', 'scikit-learn' et 'pandas' NE SONT PAS requis.
+# ai/train.py lit ai/data/train.jsonl avec le module standard 'json' et fournit
+# des listes/dicts Python à transformers Trainer (aucun Dataset HF, aucun sklearn).
+# ai/serve.py fonctionne avec la bibliothèque standard http.server si aucun
+# classifieur n'est présent.
+
+# Requis par transformers.Trainer (PyTorch) avec transformers 4.46.
+accelerate>=0.26

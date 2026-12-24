@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Espace de travail IDIMEPS-Santé : membre, diaspora, administration et prestataires.">
+  <meta name="theme-color" content="#0a3438">
+  <title>Espace de travail — IDIMEPS-Santé</title>
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/app.css">
+  <link rel="stylesheet" href="assets/css/payments.css?v=11">
+</head>
+<body class="app-page">
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Navigation principale">
+      <div class="brand">
+        <span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7.5-4.7-9.3-9.3C1.2 7.6 3.7 4 7.4 4c2 0 3.6 1 4.6 2.5C13 5 14.6 4 16.6 4c3.7 0 6.2 3.6 4.7 7.7C19.5 16.3 12 21 12 21Z"/><path d="M12 9v6M9 12h6"/></svg></span>
+        <div><strong data-i18n="brand">IDIMEPS-Santé</strong><small data-i18n="org.name">PROJET ABIHO</small></div>
+        <button class="icon-btn sidebar-close" id="sidebarClose" type="button" data-i18n-title="common.closeMenu" aria-label="Fermer le menu">×</button>
+      </div>
+      <div class="workspace-chip"><span class="wc-dot"></span><div><small data-i18n="common.activeSpace">Espace actif</small><strong id="workspaceName">—</strong></div></div>
+      <div class="nav-scroll"><nav id="sidebarNav" aria-label="Sections"></nav></div>
+      <div class="sidebar-foot">
+        <div class="user-chip">
+          <div class="avatar" id="topAvatar">—</div>
+          <div style="min-width:0"><strong id="topName">—</strong><small id="topRole">—</small></div>
+          <button class="icon-btn" id="logoutBtn" type="button" data-i18n-title="msg.logoutTitle" title="Se déconnecter" aria-label="Se déconnecter">⏻</button>
+        </div>
+      </div>
+    </aside>
+
+    <div class="app-main">
+      <header class="topbar">
+        <button class="icon-btn menu-btn" id="menuBtn" type="button" data-i18n-title="common.openMenu" aria-label="Ouvrir le menu">☰</button>
+        <div class="crumb"><span data-i18n="common.space">Espace</span> <b id="crumbSpace">—</b> <span style="color:var(--muted-2)">/</span> <b id="crumbPage">Tableau de bord</b></div>
+        <div class="topbar-right">
+          <button class="btn btn-ghost btn-sm assistant-btn" id="assistantBtn" type="button" data-action="open-assistant" data-i18n-title="ai.assistantTitle" title="Assistant documentaire local">✦ <span data-i18n="ai.assistantShort">Assistant IA</span></button>
+          <select class="select lang-select" id="langSelect" data-i18n-title="common.language" aria-label="Langue" title="Langue" style="width:auto;min-width:92px;padding:6px 8px"><option value="fr">Français</option></select>
+          <div class="topbar-date" id="topDate"></div>
+          <div class="search-box topbar-search"><input class="input" id="globalSearch" data-i18n-placeholder="action.search" placeholder="Rechercher…" aria-label="Rechercher"></div>
+          <button class="icon-btn bell-btn" id="bellBtn" type="button" data-i18n-title="nav.notifications" aria-label="Notifications">♢<span id="bellCount">0</span></button>
+        </div>
+      </header>
+      <main class="app-content" id="view" tabindex="-1"></main>
+    </div>
+  </div>
+
+  <div id="modalHost"></div>
+  <script src="assets/js/data.js?v=11"></script>
+  <script src="assets/js/core.js?v=3"></script>
+  <script src="assets/js/i18n.dictionaries.js?v=13"></script>
+  <script src="assets/js/i18n.js?v=2"></script>
+  <script src="assets/js/decision-support.js?v=7"></script>
+  <script src="assets/js/assistant.js?v=6"></script>
+  <script src="shared/billing.js?v=11"></script>
+  <script src="assets/js/payments.js?v=11"></script>
+  <script src="assets/js/cost-advisor.js?v=7"></script>
+  <script src="assets/js/views-member.js?v=15"></script>
+  <script src="assets/js/views-diaspora.js?v=11"></script>
+  <script src="assets/js/views-admin.js?v=8"></script>
+  <script src="assets/js/views-provider.js?v=11"></script>
+  <script src="assets/js/views-premium.js?v=11"></script>
+  <script src="assets/js/app.js?v=7"></script>
+</body>
+</html>

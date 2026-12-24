@@ -1,0 +1,33 @@
+{
+  "python": "3.11",
+  "platform": "win_amd64",
+  "note": "URLs résolues depuis PyPI JSON. Téléchargement via navigateur + proxy local 4175, puis pip install --no-index --find-links=ai/wheels.",
+  "wheels": [
+    {"name": "numpy", "version": "1.26.4", "size": 15811913, "url": "https://files.pythonhosted.org/packages/3f/6b/5610004206cf7f8e7ad91c5a85a8c71b2f2f8051a0c0c4d5916b76d6cbb2/numpy-1.26.4-cp311-cp311-win_amd64.whl"},
+    {"name": "tokenizers", "version": "0.20.3", "size": 2381616, "url": "https://files.pythonhosted.org/packages/75/68/1b4f928b15a36ed278332ac75d66d7eb65d865bf344d049c452c18447bf9/tokenizers-0.20.3-cp311-none-win_amd64.whl"},
+    {"name": "safetensors", "version": "0.4.5", "size": 285973, "url": "https://files.pythonhosted.org/packages/6d/41/948c96c8a7e9fef57c2e051f1871c108a6dbbc6d285598bdb1d89b98617c/safetensors-0.4.5-cp311-none-win_amd64.whl"},
+    {"name": "torch", "version": "2.5.1", "size": 203098237, "url": "https://files.pythonhosted.org/packages/0d/4a/e51420d46cfc90562e85af2fee912237c662ab31140ab179e49bd69401d6/torch-2.5.1-cp311-cp311-win_amd64.whl"},
+    {"name": "transformers", "version": "4.46.3", "size": 10034536, "url": "https://files.pythonhosted.org/packages/51/51/b87caa939fedf307496e4dbf412f4b909af3d9ca8b189fc3b65c1faa456f/transformers-4.46.3-py3-none-any.whl"},
+    {"name": "accelerate", "version": "1.1.1", "size": 333211, "url": "https://files.pythonhosted.org/packages/d1/d5/0050b2820a1e709ffa623f9a9e8ae42d0903535f2150613cbfeb7f16932a/accelerate-1.1.1-py3-none-any.whl"},
+    {"name": "huggingface-hub", "version": "0.26.5", "size": 447766, "url": "https://files.pythonhosted.org/packages/44/5a/dc6af87c61f89b23439eb95521e4e99862636cfd538ae12fd36be5483e5f/huggingface_hub-0.26.5-py3-none-any.whl"},
+    {"name": "filelock", "version": "3.16.1", "size": 16163, "url": "https://files.pythonhosted.org/packages/b9/f8/feced7779d755758a52d1f6635d990b8d98dc0a29fa568bbe0625f18fdf3/filelock-3.16.1-py3-none-any.whl"},
+    {"name": "fsspec", "version": "2024.10.0", "size": 179641, "url": "https://files.pythonhosted.org/packages/c6/b2/454d6e7f0158951d8a78c2e1eb4f69ae81beb8dca5fee9809c6c99e9d0d0/fsspec-2024.10.0-py3-none-any.whl"},
+    {"name": "jinja2", "version": "3.1.4", "size": 133271, "url": "https://files.pythonhosted.org/packages/31/80/3a54838c3fb461f6fec263ebf3a3a41771bd05190238de3486aae8540c36/jinja2-3.1.4-py3-none-any.whl"},
+    {"name": "markupsafe", "version": "3.0.2", "size": 15521, "url": "https://files.pythonhosted.org/packages/da/b8/3a3bd761922d416f3dc5d00bfbed11f66b1ab89a0c2b6e887240a30b0f6b/MarkupSafe-3.0.2-cp311-cp311-win_amd64.whl"},
+    {"name": "networkx", "version": "3.4.2", "size": 1723263, "url": "https://files.pythonhosted.org/packages/b9/54/dd730b32ea14ea797530a4479b2ed46a6fb250f682a9cfb997e968bf0261/networkx-3.4.2-py3-none-any.whl"},
+    {"name": "sympy", "version": "1.13.1", "size": 6189177, "url": "https://files.pythonhosted.org/packages/b2/fe/81695a1aa331a842b582453b605175f419fe8540355886031328089d840a/sympy-1.13.1-py3-none-any.whl"},
+    {"name": "mpmath", "version": "1.3.0", "size": 536198, "url": "https://files.pythonhosted.org/packages/43/e3/7d92a15f894aa0c9c4b49b8ee9ac9850d6e63b03c9c32c0367a13ae62209/mpmath-1.3.0-py3-none-any.whl"},
+    {"name": "typing-extensions", "version": "4.12.2", "size": 37438, "url": "https://files.pythonhosted.org/packages/26/9f/ad63fc0248c5379346306f8668cda6e2e2e9c95e01216d2b8ffd9ff037d0/typing_extensions-4.12.2-py3-none-any.whl"},
+    {"name": "pyyaml", "version": "6.0.2", "size": 161980, "url": "https://files.pythonhosted.org/packages/ed/23/8da0bbe2ab9dcdd11f4f4557ccaf95c10b9811b13ecced089d43ce59c3c8/PyYAML-6.0.2-cp311-cp311-win_amd64.whl"},
+    {"name": "regex", "version": "2024.11.6", "size": 274052, "url": "https://files.pythonhosted.org/packages/80/32/763a6cc01d21fb3819227a1cc3f60fd251c13c37c27a73b8ff4315433a8/regex-2024.11.6-cp311-cp311-win_amd64.whl"},
+    {"name": "requests", "version": "2.32.3", "size": 64928, "url": "https://files.pythonhosted.org/packages/f9/9b/335f9764261e915ed497fcdeb11df5dfd6f7bf257d4a6a2a686d80da4d54/requests-2.32.3-py3-none-any.whl"},
+    {"name": "charset-normalizer", "version": "3.4.0", "size": 101752, "url": "https://files.pythonhosted.org/packages/0b/6e/b13bd47fa9023b3699e94abf565b5a2f0b0be6e9ddac9812182596ee62e4/charset_normalizer-3.4.0-cp311-cp311-win_amd64.whl"},
+    {"name": "idna", "version": "3.10", "size": 70442, "url": "https://files.pythonhosted.org/packages/76/c6/c88e154df9c4e1a2a66ccf0005a88dfb2650c1dffb6f5ce603dfbd452ce3/idna-3.10-py3-none-any.whl"},
+    {"name": "urllib3", "version": "2.2.3", "size": 126338, "url": "https://files.pythonhosted.org/packages/ce/d9/5f4c13cecde62396b0d3fe530a50ccea91e7dfc1ccf0e09c228841bb5ba8/urllib3-2.2.3-py3-none-any.whl"},
+    {"name": "certifi", "version": "2024.8.30", "size": 167321, "url": "https://files.pythonhosted.org/packages/12/90/3c9ff0512038035f59d279fddeb79f5f1eccd8859f06d6163c58798b9487/certifi-2024.8.30-py3-none-any.whl"},
+    {"name": "tqdm", "version": "4.67.1", "size": 78540, "url": "https://files.pythonhosted.org/packages/d0/30/dc54f88dd4a2b5dc8a0279bdd7270e735851848b762aeb1c1184ed1f6b14/tqdm-4.67.1-py3-none-any.whl"},
+    {"name": "packaging", "version": "24.2", "size": 65451, "url": "https://files.pythonhosted.org/packages/88/ef/eb23f262cca3c0c4eb7ab1933c3b1f03d021f2c48f54763065b6f0e321be/packaging-24.2-py3-none-any.whl"},
+    {"name": "colorama", "version": "0.4.6", "size": 25335, "url": "https://files.pythonhosted.org/packages/d1/d6/3965ed04c63042e047cb6a3e6ed1a63a35087b6a609aa3a15ed8ac56c221/colorama-0.4.6-py2.py3-none-any.whl"},
+    {"name": "psutil", "version": "6.1.0", "size": 254228, "url": "https://files.pythonhosted.org/packages/11/91/87fa6f060e649b1e1a7b19a4f5869709fbf750b7c8c262ee776ec32f3028/psutil-6.1.0-cp37-abi3-win_amd64.whl"}
+  ]
+}

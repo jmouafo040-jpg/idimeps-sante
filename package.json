@@ -1,0 +1,17 @@
+{
+  "name": "idimeps-sante",
+  "version": "1.1.0",
+  "private": true,
+  "description": "Plateforme IDIMEPS-Santé avec paiements sandbox, Stripe, Flutterwave et Mobile Money",
+  "scripts": {
+    "start": "node server/server.js",
+    "dev": "node --watch server/server.js",
+    "db:seed": "node scripts/seed-db.js",
+    "ai:download": "node scripts/download-qwen-node.js",
+    "ai:install": "powershell -ExecutionPolicy Bypass -File scripts/install-qwen.ps1",
+    "check": "node --check shared/billing.js && node --check server/server.js && node --check server/providers.js && node --check server/store.js && node --check scripts/seed-db.js && node --check scripts/download-qwen-node.js && node --check assets/js/data.js && node --check assets/js/core.js && node --check assets/js/public.js && node --check assets/js/auth.js && node --check assets/js/views-member.js && node --check assets/js/views-diaspora.js && node --check assets/js/views-admin.js && node --check assets/js/views-provider.js && node --check assets/js/views-premium.js && node --check assets/js/payments.js && node --check assets/js/i18n.dictionaries.js && node --check assets/js/i18n.js && node --check assets/js/decision-support.js && node --check assets/js/assistant.js && node --check assets/js/cost-advisor.js && node --check assets/js/app.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
