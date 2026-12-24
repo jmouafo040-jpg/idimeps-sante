@@ -195,6 +195,9 @@
   var PAY_API_BASE = (function () {
     if (window.IDM_PAY_API_BASE) return String(window.IDM_PAY_API_BASE).replace(/\/$/, '');
     if (String(location.port) === '4173') return '';
+    /* Démo statique (GitHub Pages) : jamais de requête HTTP vers 127.0.0.1
+     * depuis une page HTTPS (contenu mixte bloqué par le navigateur). */
+    if (location && /\.github\.io$/i.test(location.hostname)) return '';
     return 'http://127.0.0.1:4173';
   })();
 

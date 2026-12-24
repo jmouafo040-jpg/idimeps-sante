@@ -52,6 +52,7 @@
     if (window.IDM_AI_API_BASE) return String(window.IDM_AI_API_BASE).replace(/\/$/, '') + '/assess';
     var host = (location && location.protocol !== 'file:' && location.hostname) ? location.hostname : '127.0.0.1';
     if (window.IDM_DEPLOY_HOSTED) return location.origin + '/api/ai/assess';
+    if (location && /\.github\.io$/i.test(location.hostname)) return location.origin + '/api/ai/assess';
     return 'http://' + host + ':4176/assess';
   })();
 

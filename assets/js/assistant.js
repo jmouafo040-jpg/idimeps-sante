@@ -16,6 +16,7 @@
     if (window.IDM_AI_ASK_URL) return String(window.IDM_AI_ASK_URL);
     if (window.IDM_AI_API_BASE) return String(window.IDM_AI_API_BASE).replace(/\/$/, '') + '/ask';
     if (window.IDM_DEPLOY_HOSTED) return location.origin + '/api/ai/ask';
+    if (location && /\.github\.io$/i.test(location.hostname)) return location.origin + '/api/ai/ask';
     return 'http://' + defaultHost() + ':4176/ask';
   })();
 
