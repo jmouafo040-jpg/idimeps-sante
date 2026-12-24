@@ -199,7 +199,7 @@ function proxyToAi(req, res, targetPath) {
     req.on('end', function () {
       var payload = Buffer.concat(body);
       var options = {
-        hostname: '127.0.0.1',
+        hostname: process.env.IDM_AI_HOST || '127.0.0.1',
         port: Number(process.env.IDM_AI_PORT || 4176),
         path: targetPath,
         method: req.method,

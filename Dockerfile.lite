@@ -1,0 +1,33 @@
+# IDIMEPS-Santé — image légère (Render Free, ~512 Mo RAM) :
+# application Node + PHP/MySQL + service d'avis IA déterministe (sans LLM).
+# Pour le RAG/LLM local complet (Qwen + LoRA), utiliser ./Dockerfile (plan Starter).
+FROM node:20-bookworm-slim
+
+ENV DEBIAN_FRONTEND=noninteractive \
+    PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PORT=4173 \
+    HOST=0.0.0.0 \
+    IDM_AI_PORT=4176 \
+    IDM_AI_HOST=127.0.0.1 \
+    IDM_LITE=1 \
+    HF_HUB_OFFLINE=1 \
+    TRANSFORMERS_OFFLINE=1
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+      python3 \
+      php-cli php-mysql \
+      mariadb-server mariadb-client \
+      curl ca-certificates procps \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /app
+COPY . .
+RUN chmod +x scripts/start-deploy.sh && mkdir -p server/data
+
+EXPOSE 4173
+
+HEALTHCHECK --interval=30s --timeout=10s --start-period=120s --retries=3 \
+  CMD curl -fsS "http://127.0.0.1:${PORT}/api/health" >/dev/null || exit 1
+
+CMD ["/bin/bash", "/app/scripts/start-deploy.sh"]

@@ -10,6 +10,10 @@ export PORT="${PORT:-4173}"
 export HOST="0.0.0.0"
 export IDM_AI_PORT="${IDM_AI_PORT:-4176}"
 export IDM_AI_HOST="${IDM_AI_HOST:-127.0.0.1}"
+if [ "${IDM_LITE:-0}" = "1" ]; then
+  export IDM_NLI_DISABLED=1
+  export IDM_LLM_PRELOAD=0
+fi
 export PYTHONUNBUFFERED=1
 export HF_HUB_OFFLINE=1
 export TRANSFORMERS_OFFLINE=1
@@ -40,6 +44,7 @@ mariadb-admin ping --silent >/dev/null
 SCHEMA="$(mktemp /tmp/idm-schema-XXXXXX.sql)"
 sed "s/'idimeps2026'/'${IDM_DB_PASS}'/g" api/schema.sql > "$SCHEMA"
 mariadb < "$SCHEMA"
+mariadb -e "ALTER USER '${IDM_DB_USER}'@'localhost' IDENTIFIED BY '${IDM_DB_PASS}'; FLUSH PRIVILEGES;"
 rm -f "$SCHEMA"
 
 echo "[IDM-DEPLOY] Démarrage de l'API PHP/MySQL locale (127.0.0.1:80)..."
@@ -47,7 +52,8 @@ php -S 127.0.0.1:80 -t "$APP_DIR" >/tmp/idm-php.log 2>&1 &
 
 echo "[IDM-DEPLOY] Démarrage de l'assistant IA local (127.0.0.1:${IDM_AI_PORT})..."
 python3 ai/serve.py >/tmp/idm-ai.log 2>&1 &
-for i in $(seq 1 180); do
+AI_WAIT=$([ "${IDM_LITE:-0}" = "1" ] && echo 30 || echo 180)
+for i in $(seq 1 "$AI_WAIT"); do
   if curl -fsS "http://127.0.0.1:${IDM_AI_PORT}/health" >/dev/null 2>&1; then break; fi
   sleep 1
 done

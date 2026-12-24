@@ -15,13 +15,22 @@ restent **serveur à serveur** et ne sont jamais exposés.
   `Qwen/Qwen2.5-0.5B-Instruct` (vérifié par taille et SHA-256). Aucune clé API
   externe n’est nécessaire ; à l’exécution l’IA est hors ligne.
 
-## Option A — Render (le plus simple depuis GitHub)
+## Option A — Render Free (sans carte bancaire, recommandé pour commencer)
 1. Sur https://render.com, connecter le compte GitHub et choisir **New → Blueprint**.
-2. Sélectionner le dépôt `jmouafo040-jpg/idimeps-sante` (fichier `render.yaml` détecté).
-3. Plan **Starter** (le plan Free manque de RAM pour le LLM).
+2. Sélectionner le dépôt `jmouafo040-jpg/idimeps-sante` (`render.yaml` détecté).
+3. Plan **Free**, image `Dockerfile.lite` : application, MySQL/MariaDB, paiements
+   sandbox et évaluation consultative `/assess` (règles déterministes).
+   Le RAG/LLM est désactivé en mode léger (`IDM_LITE=1`) faute de RAM (512 Mo).
 4. Déployer. L’URL publique sera `https://idimeps-sante.onrender.com`.
    - `IDM_DB_KEY` et `IDM_DB_PASS` sont générés automatiquement par Render.
    - `PAYMENT_MODE=sandbox` par défaut.
+   - Le plan Free met le service en veille après inactivité et ne conserve pas
+     la base après redéploiement.
+
+## Option A2 — Render Starter (application + assistant IA complet)
+Ajouter une carte bancaire sur Render, puis **New → Blueprint** en choisissant
+`render-full.yaml` (`Dockerfile`, `IDM_LITE=0`). Le LLM Qwen 0.5B + LoRA + RAG
+(88 documents) est chargé au démarrage ; prévoir ~3 Go de RAM et ~4 Go de disque.
 
 ## Option B — Railway
 1. Sur https://railway.app → **New Project → Deploy from GitHub repo**.

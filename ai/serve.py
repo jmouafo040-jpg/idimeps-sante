@@ -36,12 +36,18 @@ from urllib.parse import urlparse
 AI_DIR = Path(__file__).resolve().parent
 ADVISORY_DIR = AI_DIR / "models" / "advisory"
 
-try:
-    from rag import RAGService
-    RAG_IMPORT_ERROR = None
-except Exception as exc:  # pragma: no cover - le service reste utilisable sans RAG
+# Mode léger (Render Free / faible RAM) : aucun chargement de torch ni du LLM.
+# /assess reste opérationnel avec les règles déterministes ; /ask répond 503.
+if os.environ.get("IDM_LITE") == "1":
     RAGService = None
-    RAG_IMPORT_ERROR = "%s: %s" % (type(exc).__name__, exc)
+    RAG_IMPORT_ERROR = "mode léger (IDM_LITE=1) : LLM/RAG local désactivé"
+else:
+    try:
+        from rag import RAGService
+        RAG_IMPORT_ERROR = None
+    except Exception as exc:  # pragma: no cover - le service reste utilisable sans RAG
+        RAGService = None
+        RAG_IMPORT_ERROR = "%s: %s" % (type(exc).__name__, exc)
 MODEL_ID = "MoritzLaurer/multilingual-MiniLMv2-L6-mnli-xnli"
 HOST = os.environ.get("IDM_AI_HOST", "127.0.0.1")
 PORT = int(os.environ.get("IDM_AI_PORT", "4176"))

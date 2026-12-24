@@ -1,0 +1,27 @@
+# IDIMEPS-Santé — Blueprint Render complet (plan Starter, carte bancaire requise).
+# Déploie en plus le LLM local Qwen2.5-0.5B-Instruct + LoRA vérifié + RAG 88 docs.
+# Sur Render : New > Blueprint > choisir ce fichier (ou passer IDM_LITE=0).
+services:
+  - type: web
+    name: idimeps-sante-ai
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: starter
+    healthCheckPath: /api/health
+    envVars:
+      - key: PORT
+        value: "4173"
+      - key: PAYMENT_MODE
+        value: sandbox
+      - key: IDM_LITE
+        value: "0"
+      - key: IDM_DB_USE_MYSQL
+        value: "1"
+      - key: IDM_DB_KEY
+        generateValue: true
+      - key: IDM_DB_PASS
+        generateValue: true
+      - key: IDM_AI_PORT
+        value: "4176"
+      - key: IDM_AI_HOST
+        value: "127.0.0.1"

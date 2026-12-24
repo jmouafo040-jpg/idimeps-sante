@@ -82,6 +82,9 @@
       fr: {
         brand: 'IDIMEPS-Santé',
         tagline: 'Épargne solidaire et soins financés en confiance',
+        landing: { pageTitle: 'IDIMEPS-Santé — Épargne solidaire et soins financés en confiance' },
+        login: { pageTitle: 'Connexion — IDIMEPS-Santé' },
+        register: { pageTitle: 'Inscription — IDIMEPS-Santé' },
         org: {
           name: 'ABIHO',
           fullName: 'Action pour le Bien-être de l’Homme',
@@ -508,6 +511,8 @@
           today: 'aujourd’hui',
           yesterday: 'hier',
           daysAgo: 'il y a {count} jours',
+          monthsAgo: 'il y a {count} mois',
+          yearsAgo: 'il y a {count} an(s)',
           none: 'Aucun',
           all: 'Tous',
           demoLocal: 'Cette plateforme est une démonstration locale.',
@@ -529,6 +534,9 @@
       en: {
         brand: 'IDIMEPS-Santé',
         tagline: 'Shared savings and care funded with confidence',
+        landing: { pageTitle: 'IDIMEPS-Santé — Shared savings and care funded with confidence' },
+        login: { pageTitle: 'Sign in — IDIMEPS-Santé' },
+        register: { pageTitle: 'Join the mutual — IDIMEPS-Santé' },
         org: {
           name: 'ABIHO',
           fullName: 'Action for the Well-being of Humanity',
@@ -955,6 +963,8 @@
           today: 'today',
           yesterday: 'yesterday',
           daysAgo: '{count} days ago',
+          monthsAgo: '{count} months ago',
+          yearsAgo: '{count} years ago',
           none: 'None',
           all: 'All',
           demoLocal: 'This platform is a local demonstration.',
