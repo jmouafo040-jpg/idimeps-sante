@@ -15,6 +15,7 @@ import json
 import os
 import sys
 import tempfile
+import time
 import urllib.request
 from pathlib import Path
 
@@ -26,28 +27,37 @@ CHUNK = 1024 * 1024
 
 def download_verified(url: str, expected_size: int, expected_sha: str, dest: Path) -> None:
     dest.parent.mkdir(parents=True, exist_ok=True)
-    sha = hashlib.sha256()
-    total = 0
-    fd, tmp_name = tempfile.mkstemp(prefix=".idm-", dir=str(dest.parent))
-    try:
-        with os.fdopen(fd, "wb") as out, urllib.request.urlopen(url, timeout=120) as resp:
-            while True:
-                block = resp.read(CHUNK)
-                if not block:
-                    break
-                sha.update(block)
-                total += len(block)
-                out.write(block)
-        if total != expected_size:
-            raise RuntimeError(f"taille invalide {total}, attendu {expected_size} pour {dest.name}")
-        actual = sha.hexdigest()
-        if actual.lower() != expected_sha.lower():
-            raise RuntimeError(f"SHA-256 invalide {actual}, attendu {expected_sha} pour {dest.name}")
-        os.replace(tmp_name, dest)
-        print(f"[IDM-MODEL] OK {dest.name} ({total} octets, sha256={actual[:12]}…)", flush=True)
-    finally:
-        if os.path.exists(tmp_name):
-            os.unlink(tmp_name)
+    last_error = None
+    for attempt in range(1, 4):
+        sha = hashlib.sha256()
+        total = 0
+        fd, tmp_name = tempfile.mkstemp(prefix=".idm-", dir=str(dest.parent))
+        try:
+            with os.fdopen(fd, "wb") as out, urllib.request.urlopen(url, timeout=180) as resp:
+                while True:
+                    block = resp.read(CHUNK)
+                    if not block:
+                        break
+                    sha.update(block)
+                    total += len(block)
+                    out.write(block)
+            if total != expected_size:
+                raise RuntimeError(f"taille invalide {total}, attendu {expected_size} pour {dest.name}")
+            actual = sha.hexdigest()
+            if actual.lower() != expected_sha.lower():
+                raise RuntimeError(f"SHA-256 invalide {actual}, attendu {expected_sha} pour {dest.name}")
+            os.replace(tmp_name, dest)
+            print(f"[IDM-MODEL] OK {dest.name} ({total} octets, sha256={actual[:12]}…)", flush=True)
+            return
+        except Exception as exc:
+            last_error = exc
+            print(f"[IDM-MODEL] Essai {attempt}/3 échoué pour {dest.name}: {exc}", flush=True)
+            if attempt < 3:
+                time.sleep(3 * attempt)
+        finally:
+            if os.path.exists(tmp_name):
+                os.unlink(tmp_name)
+    raise RuntimeError(f"téléchargement impossible après 3 essais: {last_error}")
 
 
 def main() -> int:

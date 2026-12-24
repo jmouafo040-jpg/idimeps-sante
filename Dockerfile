@@ -14,15 +14,18 @@ ENV DEBIAN_FRONTEND=noninteractive \
 RUN apt-get update && apt-get install -y --no-install-recommends \
       python3 python3-pip python3-venv \
       php-cli php-mysql \
-      mariadb-server \
+      mariadb-server mariadb-client \
       curl ca-certificates procps \
     && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app
 
 COPY ai/requirements.txt ./ai/requirements.txt
+# PyTorch CPU uniquement : évite les roues CUDA (~2 Go) qui font échouer le build.
 RUN python3 -m pip install --no-cache-dir --break-system-packages \
-      --extra-index-url https://download.pytorch.org/whl/cpu \
+      --index-url https://download.pytorch.org/whl/cpu \
+      torch==2.5.1+cpu \
+ && python3 -m pip install --no-cache-dir --break-system-packages \
       -r ai/requirements.txt
 
 COPY . .
