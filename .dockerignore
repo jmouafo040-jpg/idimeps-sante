@@ -1,0 +1,16 @@
+.git
+.gitignore
+.env
+.env.*
+!.env.example
+node_modules
+__pycache__
+*.pyc
+*.log
+ai/models/*
+!ai/models/llm-adapter/
+!ai/models/llm-adapter/adapter.safetensors
+!ai/models/llm-adapter/adapter-manifest.json
+ai/wheels
+ai/.runtime
+server/data

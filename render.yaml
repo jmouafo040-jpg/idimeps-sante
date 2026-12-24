@@ -1,0 +1,22 @@
+# IDIMEPS-Santé — Blueprint Render (démo sandbox complète).
+# Connecter le dépôt GitHub puis "New > Blueprint" et sélectionner ce fichier.
+services:
+  - type: web
+    name: idimeps-sante
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: starter
+    healthCheckPath: /api/health
+    envVars:
+      - key: PORT
+        value: "4173"
+      - key: PAYMENT_MODE
+        value: sandbox
+      - key: IDM_DB_USE_MYSQL
+        value: "1"
+      - key: IDM_DB_KEY
+        generateValue: true
+      - key: IDM_DB_PASS
+        generateValue: true
+      - key: IDM_AI_PORT
+        value: "4176"

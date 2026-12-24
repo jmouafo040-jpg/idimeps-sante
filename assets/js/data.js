@@ -185,7 +185,9 @@
   var DB_API = (function () {
     if (window.IDM_DB_API) return window.IDM_DB_API;
     if (location.protocol === 'file:') return 'http://127.0.0.1/idimeps-sante/api/state.php';
-    if (String(location.port) === '4173') return 'http://127.0.0.1/idimeps-sante/api/state.php';
+    if (window.IDM_DEPLOY_HOSTED) return location.origin + '/api/db';
+    var loopback = ['127.0.0.1', 'localhost', ''].indexOf(location.hostname) >= 0;
+    if (String(location.port) === '4173' && loopback) return 'http://127.0.0.1/idimeps-sante/api/state.php';
     var base = location.pathname.replace(/\/[^/]*$/, '').replace(/\/$/, '');
     return location.origin + base + '/api/state.php';
   })();

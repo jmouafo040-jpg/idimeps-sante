@@ -237,6 +237,59 @@ function proxyToAi(req, res, targetPath) {
   });
 }
 
+function proxyToPhp(req, res, scope) {
+  var dbUrl = process.env.IDM_DB_URL || 'http://127.0.0.1/idimeps-sante/api/state.php';
+  var target;
+  try {
+    target = new URL(dbUrl);
+  } catch (e) {
+    return fail(res, 502, 'URL MySQL invalide');
+  }
+  target.searchParams.set('scope', scope);
+  return new Promise(function (resolve) {
+    var body = [];
+    req.on('data', function (chunk) { body.push(chunk); });
+    req.on('end', function () {
+      var payload = Buffer.concat(body);
+      var headers = {
+        'X-IDM-Server-Key': process.env.IDM_DB_KEY || 'idimeps-node-bridge',
+        'Content-Length': payload.length
+      };
+      if (payload.length) headers['Content-Type'] = req.headers['content-type'] || 'application/json';
+      var options = {
+        hostname: target.hostname,
+        port: target.port || 80,
+        path: target.pathname + target.search,
+        method: req.method,
+        headers: headers,
+        timeout: 20000
+      };
+      var proxyReq = http.request(options, function (proxyRes) {
+        var chunks = [];
+        proxyRes.on('data', function (c) { chunks.push(c); });
+        proxyRes.on('end', function () {
+          var out = Buffer.concat(chunks);
+          res.writeHead(proxyRes.statusCode || 502, {
+            'Content-Type': 'application/json; charset=utf-8',
+            'Content-Length': out.length,
+            'Cache-Control': 'no-store'
+          });
+          res.end(out);
+          resolve();
+        });
+      });
+      proxyReq.on('timeout', function () { proxyReq.destroy(new Error('timeout')); });
+      proxyReq.on('error', function (e) {
+        fail(res, 502, 'Service MySQL indisponible: ' + e.message);
+        resolve();
+      });
+      if (payload.length) proxyReq.write(payload);
+      proxyReq.end();
+    });
+    req.on('error', function (e) { fail(res, 400, 'Requête invalide: ' + e.message); resolve(); });
+  });
+}
+
 async function handleApi(req, res, url, cfg) {
   const pathname = url.pathname;
 
@@ -244,6 +297,14 @@ async function handleApi(req, res, url, cfg) {
   if (pathname === '/api/ai/ask' && req.method === 'POST') return proxyToAi(req, res, '/ask');
   if (pathname === '/api/ai/health' && req.method === 'GET') return proxyToAi(req, res, '/health');
   if (pathname === '/api/ai/assess' && req.method === 'POST') return proxyToAi(req, res, '/assess');
+
+  // Proxy de l'API PHP/MySQL locale (même origine) pour déploiement cloud.
+  if (pathname === '/api/db' && (req.method === 'GET' || req.method === 'POST')) {
+    var scope = url.searchParams.get('scope') || 'app';
+    // Seul le canal navigateur est exposé : payments et trace restent serveur-à-serveur.
+    if (scope !== 'app') return fail(res, 403, 'Canal réservé au serveur');
+    return proxyToPhp(req, res, scope);
+  }
 
   if (pathname === '/api/health' && req.method === 'GET') {
     return json(res, 200, { ok: true, service: 'idimeps-payments', mode: cfg.mode, time: new Date().toISOString() });
@@ -427,7 +488,14 @@ function staticFile(pathname, res) {
   fs.stat(file, function (err, stat) {
     if (err || !stat.isFile()) return fail(res, 404, 'Fichier introuvable');
     var ext = path.extname(file).toLowerCase();
-    send(res, 200, fs.readFileSync(file), MIME[ext] || 'application/octet-stream');
+    var body = fs.readFileSync(file);
+    if (ext === '.html') {
+      /* Marqueur injecté par le serveur Node : l'API DB et l'IA sont servies
+       * en même origine (/api/db, /api/ai/*), quel que soit le port public. */
+      var html = body.toString('utf8').replace('</head>', '<script>window.IDM_DEPLOY_HOSTED=1;</script></head>');
+      body = Buffer.from(html, 'utf8');
+    }
+    send(res, 200, body, MIME[ext] || 'application/octet-stream');
   });
 }
 

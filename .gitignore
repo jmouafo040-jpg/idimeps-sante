@@ -10,7 +10,11 @@ __pycache__/
 .pytest_cache/
 
 # Modèles IA locaux et roues Python (volumineux, ne pas publier)
-ai/models/
+# Exception : l'adaptateur LoRA vérifié (~724 Ko) est versionné pour le déploiement.
+ai/models/*
+!ai/models/llm-adapter/
+!ai/models/llm-adapter/adapter.safetensors
+!ai/models/llm-adapter/adapter-manifest.json
 ai/wheels/
 ai/.runtime/
 

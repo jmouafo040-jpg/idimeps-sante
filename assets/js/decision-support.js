@@ -51,7 +51,7 @@
     if (window.IDM_AI_ASSESS_URL) return String(window.IDM_AI_ASSESS_URL);
     if (window.IDM_AI_API_BASE) return String(window.IDM_AI_API_BASE).replace(/\/$/, '') + '/assess';
     var host = (location && location.protocol !== 'file:' && location.hostname) ? location.hostname : '127.0.0.1';
-    if (location && location.protocol !== 'file:' && String(location.port) === '4173') return location.origin + '/api/ai/assess';
+    if (window.IDM_DEPLOY_HOSTED) return location.origin + '/api/ai/assess';
     return 'http://' + host + ':4176/assess';
   })();
 
@@ -60,7 +60,9 @@
     if (window.IDM_DB_API) return String(window.IDM_DB_API);
     if (IDM.store && IDM.store.dbApi) return String(IDM.store.dbApi);
     if (location.protocol === 'file:') return 'http://127.0.0.1/idimeps-sante/api/state.php';
-    if (String(location.port) === '4173') return 'http://127.0.0.1/idimeps-sante/api/state.php';
+    if (window.IDM_DEPLOY_HOSTED) return location.origin + '/api/db';
+    var loopback = ['127.0.0.1', 'localhost', ''].indexOf(location.hostname) >= 0;
+    if (String(location.port) === '4173' && loopback) return 'http://127.0.0.1/idimeps-sante/api/state.php';
     var base = location.pathname.replace(/\/[^/]*$/, '').replace(/\/$/, '');
     return location.origin + base + '/api/state.php';
   }

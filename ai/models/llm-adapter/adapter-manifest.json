@@ -1,0 +1,78 @@
+{
+  "schema": "idimeps.llm-adapter/1",
+  "kind": "lora",
+  "tag": "qa-all-recommendations",
+  "createdAt": "2026-12-19T08:06:34+00:00",
+  "base": {
+    "name": "Qwen/Qwen2.5-0.5B-Instruct",
+    "dir": "C:\\Users\\LEMO Sarl\\Documents\\Projet par défaut\\idimeps-sante\\ai\\models\\llm",
+    "size": 988097824,
+    "sha256": "fdf756fa7fcbe7404d5c60e26bff1a0c8b8aa1f72ced49e7dd0210fe288fb7fe",
+    "verified": true
+  },
+  "dataset": {
+    "file": "llm_qa.jsonl",
+    "size": 41692,
+    "sha256": "4d1ec7d0e2161ec1af078eaf1e5894ff99b2f2a52f8b430cf17051cc4297bb81",
+    "examples": 78,
+    "trainExamples": 71,
+    "evalExamples": 7,
+    "languages": {
+      "en": 27,
+      "fr": 51
+    },
+    "sources": {
+      "ai/knowledge/ai-recommendations.md": 36,
+      "ai/knowledge/costs-guide.md": 4,
+      "ai/knowledge/hospitals-cameroun.md": 13,
+      "ai/knowledge/mutuelles-cameroun.md": 5,
+      "ai/knowledge/pharmacies-cameroun.md": 4,
+      "ai/knowledge/project-brief.md": 16
+    }
+  },
+  "adapter": {
+    "file": "adapter.safetensors",
+    "size": 724320,
+    "sha256": "a5312f9d847fbdfd5d8d8ff4c94f94085f96ea88d6d1af4bab2877dcde6d5421"
+  },
+  "hyperparameters": {
+    "rank": 8,
+    "alpha": 16,
+    "dropout": 0.0,
+    "scaling": 2.0,
+    "targets": [
+      "q_proj",
+      "v_proj"
+    ],
+    "adaptedLayers": 8,
+    "firstAdaptedLayer": 16,
+    "epochs": 1.0,
+    "batchSize": 1,
+    "gradientAccumulation": 2,
+    "learningRate": 0.001,
+    "maxSeqLen": 384,
+    "seed": 42,
+    "maxSteps": null,
+    "optimizerSteps": 36,
+    "trainableParameters": 180224
+  },
+  "metrics": {
+    "finalLoss": 1.412096,
+    "evalLossBefore": 1.70321,
+    "evalLossAfter": 1.241683,
+    "trainSeconds": 420.7
+  },
+  "software": {
+    "torch": "2.5.1+cpu",
+    "transformers": "4.46.3",
+    "python": "3.11.4"
+  },
+  "advisoryOnly": true,
+  "nonClinical": true,
+  "notes": [
+    "Adaptateur LoRA entraîné hors ligne sur des paires QA documentaires locales.",
+    "Fusion à l'inférence : W = W + B·A·(alpha/r), après vérification du SHA-256.",
+    "Le RAG, les garde-fous et le refus tarifaire restent actifs ; l'adaptateur ne les remplace pas.",
+    "Aucune donnée clinique, aucun secret, aucune clé API dans le jeu d'entraînement."
+  ]
+}
